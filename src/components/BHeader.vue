@@ -1,12 +1,35 @@
 <script setup>
 import { useRouter } from 'vue-router'
-import { isAuthenticated, logout } from '../auth'
+import { getAuth, signOut } from 'firebase/auth'
+import {
+  firebaseRole,
+  firebaseUser,
+  isAuthenticated,
+  logout,
+  setFirebaseUser
+} from '../auth'
 
 const router = useRouter()
 
 const handleLogout = () => {
   logout()
   router.push({ name: 'Login' })
+}
+
+const handleFirebaseLogout = () => {
+  const auth = getAuth()
+
+  signOut(auth)
+    .then(() => {
+      setFirebaseUser(null)
+      console.log('Firebase Logout Successful')
+      console.log('Current user:', auth.currentUser)
+      router.push({ name: 'FireLogin' })
+    })
+    .catch((error) => {
+      console.log(error.code)
+      console.log(error.message)
+    })
 }
 </script>
 
@@ -29,6 +52,27 @@ const handleLogout = () => {
         </li>
         <li v-else class="nav-item">
           <button type="button" class="nav-link" @click="handleLogout">Logout</button>
+        </li>
+        <li v-if="!firebaseUser" class="nav-item">
+          <router-link to="/FireLogin" class="nav-link" active-class="active"
+            >Firebase Login</router-link
+          >
+        </li>
+        <li v-if="!firebaseUser" class="nav-item">
+          <router-link to="/FireRegister" class="nav-link" active-class="active"
+            >Firebase Register</router-link
+          >
+        </li>
+        <li v-if="firebaseUser" class="nav-item">
+          <span class="nav-link disabled">{{ firebaseUser.email }} ({{ firebaseRole }})</span>
+        </li>
+        <li v-if="firebaseRole === 'admin'" class="nav-item">
+          <span class="nav-link text-danger">Admin Dashboard</span>
+        </li>
+        <li v-if="firebaseUser" class="nav-item">
+          <button type="button" class="nav-link" @click="handleFirebaseLogout">
+            Firebase Logout
+          </button>
         </li>
       </ul>
     </header>
