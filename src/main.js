@@ -28,13 +28,13 @@ import { getAuth, onAuthStateChanged } from 'firebase/auth'
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: 'AIzaSyCbftE3YDlvPIAKaHUOsuBIy7CD-gOltRE',
-  authDomain: 'fit5032-t3-2026-lab7.firebaseapp.com',
-  projectId: 'fit5032-t3-2026-lab7',
-  storageBucket: 'fit5032-t3-2026-lab7.firebasestorage.app',
-  messagingSenderId: '515092326824',
-  appId: '1:515092326824:web:22f8c86c8496cfb2db559d'
-}
+  apiKey: "AIzaSyAJ8p6zaHQlBw26SCpycaZrDyg1cfdpQmg",
+  authDomain: "fit5032-58833.firebaseapp.com",
+  projectId: "fit5032-58833",
+  storageBucket: "fit5032-58833.firebasestorage.app",
+  messagingSenderId: "1020905758860",
+  appId: "1:1020905758860:web:3adce0fde8f6aa06c29ba9"
+};
 
 // Initialize Firebase
 initializeApp(firebaseConfig)
